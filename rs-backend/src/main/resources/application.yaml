@@ -12,8 +12,7 @@ spring:
   jpa:
     hibernate:
       # Automatically manage the database schema (e.g., update, create, validate)
-      ddl-auto: none # Use 'update' or 'create' cautiously in production
-      ddl-version: true
+      ddl-auto: validate # Use 'update' or 'create' cautiously in production
     show-sql: true # Log SQL statements to the console
 
   liquibase:
