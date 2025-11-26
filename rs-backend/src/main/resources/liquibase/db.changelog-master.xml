@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="initialize_database" author="dhorvath" >
+        <sql dbms="postgresql" stripComments="true" splitStatements="true">
+            <![CDATA[
+                create table customer_order (finished boolean, created_at timestamp(6) with time zone, id uuid not null, customer_email varchar(255), customer_name varchar(255), customer_phone_number varchar(255), delivery_address varchar(255), primary key (id));
+                create table menu_item (price_eur_cents integer, id uuid not null, description varchar(255), name varchar(255), primary key (id));
+                create table order_item (quantity integer, total_price_eur_cents integer, customer_order_id uuid not null, id uuid not null, menu_item_id uuid not null, primary key (id));
+                alter table if exists order_item add constraint FK7a0l2xeopiensbnhixxdbod07 foreign key (customer_order_id) references customer_order;
+                alter table if exists order_item add constraint FK1my78itket7mhyn3wt4g6j4sq foreign key (menu_item_id) references menu_item;
+            ]]>
+        </sql>
+    </changeSet>
+</databaseChangeLog>
