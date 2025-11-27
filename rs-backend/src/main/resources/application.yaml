@@ -11,9 +11,7 @@ spring:
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
-      # Automatically manage the database schema (e.g., update, create, validate)
-      ddl-auto: validate # Use 'update' or 'create' cautiously in production
-    show-sql: true # Log SQL statements to the console
-
+      ddl-auto: validate
+    show-sql: true
   liquibase:
     change-log: classpath:liquibase/db.changelog-master.xml

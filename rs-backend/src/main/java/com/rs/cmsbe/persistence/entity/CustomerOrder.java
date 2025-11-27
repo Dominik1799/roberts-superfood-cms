@@ -16,8 +16,8 @@ import java.util.UUID;
 public class CustomerOrder {
 
     @Id
-    @GeneratedValue
-    private UUID id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     private String customerName;
 
