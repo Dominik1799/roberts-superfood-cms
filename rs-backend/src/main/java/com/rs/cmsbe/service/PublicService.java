@@ -165,4 +165,11 @@ public class PublicService {
         menuItem.setDeleted(true);
         menuItemRepository.save(menuItem);
     }
+
+    public void finishCustomerOrder(String id) {
+        var customerOrder = customerOrderRepository.findById(Long.parseLong(id))
+                .orElseThrow(() -> new IllegalArgumentException("Customer order not found with id: " + id));
+        customerOrder.setFinished(true);
+        customerOrderRepository.save(customerOrder);
+    }
 }

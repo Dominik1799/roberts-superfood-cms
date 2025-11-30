@@ -88,4 +88,9 @@ public class PublicController {
     public void createCustomerOrder(@RequestBody CustomerOrderCreateRequest customerOrderCreateRequest) {
         publicService.createCustomerOrder(customerOrderCreateRequest);
     }
+
+    @PatchMapping("/customer-order/{id}/finish")
+    public void finishCustomerOrder(@PathVariable String id) {
+        publicService.finishCustomerOrder(id);
+    }
 }
