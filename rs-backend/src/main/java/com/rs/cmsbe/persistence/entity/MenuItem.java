@@ -25,4 +25,8 @@ public class MenuItem {
 
     private Integer priceEurCents;
 
+    private boolean active; // Indicates if the menu item is currently available
+
+    private boolean deleted; // Soft delete flag
+
 }

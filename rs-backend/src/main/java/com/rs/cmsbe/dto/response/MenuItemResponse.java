@@ -6,6 +6,7 @@ public record MenuItemResponse(
         UUID id,
         String name,
         String description,
-        Integer priceEurCents
+        Integer priceEurCents,
+        boolean active
 ) {
 }

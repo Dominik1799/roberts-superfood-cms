@@ -15,4 +15,24 @@
             ]]>
         </sql>
     </changeSet>
+
+    <changeSet id="small_refactors" author="dhorvath" >
+        <sql dbms="postgresql" stripComments="true" splitStatements="true">
+            <![CDATA[
+                alter table order_item rename column total_price_eur_cents to price_at_order_time_eur_cents;
+                alter table customer_order add column total_price_eur_cents integer;
+                alter table customer_order add column special_instructions text;
+                alter table menu_item alter column description type text;
+            ]]>
+        </sql>
+    </changeSet>
+
+    <changeSet id="add_menu_item_fields" author="dhorvath" >
+        <sql dbms="postgresql" stripComments="true" splitStatements="true">
+            <![CDATA[
+                alter table menu_item add column active boolean default true;
+                alter table menu_item add column deleted boolean default false;
+            ]]>
+        </sql>
+    </changeSet>
 </databaseChangeLog>

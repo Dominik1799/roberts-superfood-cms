@@ -5,7 +5,6 @@ import lombok.*;
 
 import java.time.OffsetDateTime;
 import java.util.List;
-import java.util.UUID;
 
 @Entity
 @Getter
@@ -31,6 +30,11 @@ public class CustomerOrder {
 
     private String deliveryAddress;
 
+    private Integer totalPriceEurCents;
+
+    private String specialInstructions;
+
     @OneToMany(mappedBy = "customerOrder", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<OrderItem> orderItems;
+
 }
